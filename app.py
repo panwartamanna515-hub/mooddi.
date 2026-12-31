@@ -1,295 +1,59 @@
-
 import streamlit as st
 from datetime import datetime
-
-# ---------------- PAGE SETTINGS ----------------
 
 st.set_page_config(
     page_title="MOODI | Your Personal Mood Companion",
     page_icon="🌙",
-    layout="centered"
+    layout="wide"
 )
-
-# ---------------- PINK THEME ----------------
 
 st.markdown("""
 <style>
-
 .stApp {
-    background: #fff5f8;
-    color: #171217;
+    background: #fff5f7;
+    color: #30232a;
 }
-
-.block-container {
-    max-width: 760px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+h1, h2, h3, p, label {
+    color: #30232a !important;
 }
-
-h1, h2, h3, p, label, span {
-    color: #171217 !important;
+section[data-testid="stSidebar"] {
+    background: #f9e1e9;
 }
-
-h1 {
-    font-size: 42px !important;
-    font-weight: 800 !important;
-}
-
-h2 {
-    font-weight: 700 !important;
-}
-
 .stButton button {
-    background: #e88bab;
-    color: white !important;
+    background: #e9a9bd;
+    color: #30232a;
     border: none;
     border-radius: 12px;
-    padding: 12px;
-    font-weight: 600;
-    width: 100%;
+    padding: 10px 22px;
 }
-
 .stButton button:hover {
-    background: #d96e95;
-    border: none;
+    background: #d98da8;
+    color: white;
 }
-
-.stTextArea textarea,
-.stTextInput input {
-    background: white;
-    color: #171217;
-    border-radius: 12px;
-    border: 1px solid #edc3d2;
-}
-
-div[data-baseweb="select"] {
-    background: white;
-    border-radius: 10px;
-}
-
 .card {
     background: white;
-    border: 1px solid #f0d5df;
-    border-radius: 17px;
-    padding: 20px;
-    margin: 12px 0;
+    padding: 22px;
+    border-radius: 18px;
+    margin: 10px 0;
+    border: 1px solid #f2dce4;
 }
-
-.small-text {
-    color: #715b65;
-    font-size: 14px;
-}
-
-hr {
-    border-color: #f0d5df;
-}
-
 </style>
 """, unsafe_allow_html=True)
-
-
-# ---------------- SESSION DATA ----------------
 
 if "page" not in st.session_state:
     st.session_state.page = "Home"
 
 if "mood" not in st.session_state:
-    st.session_state.mood = "Happy"
-
-if "thoughts" not in st.session_state:
-    st.session_state.thoughts = ""
+    st.session_state.mood = ""
 
 if "history" not in st.session_state:
     st.session_state.history = []
 
+if "journal" not in st.session_state:
+    st.session_state.journal = []
 
-def navigate(page):
-    st.session_state.page = page
-
-
-# ---------------- MOOD INFORMATION ----------------
-
-mood_data = {
-
-    "Happy": {
-        "message": "Enjoy this moment and appreciate the little things.",
-        "activities": [
-            "Write down three things you appreciate.",
-            "Try a creative hobby.",
-            "Share a positive moment with someone.",
-            "Make a list of things you want to achieve."
-        ],
-        "music": [
-            "Happy - Pharrell Williams",
-            "Good Life - OneRepublic",
-            "Count on Me - Bruno Mars",
-            "Walking on Sunshine - Katrina and the Waves"
-        ]
-    },
-
-    "Sad": {
-        "message": "Give yourself permission to have a difficult day. You do not have to figure everything out immediately.",
-        "activities": [
-            "Write your thoughts in your journal.",
-            "Listen to comforting music.",
-            "Read something you enjoy.",
-            "Spend some quiet time doing something familiar."
-        ],
-        "music": [
-            "Fix You - Coldplay",
-            "Photograph - Ed Sheeran",
-            "The Night We Met - Lord Huron",
-            "Yellow - Coldplay"
-        ]
-    },
-
-    "Anxious": {
-        "message": "Pause for a moment. Focus on what is happening right now rather than everything at once.",
-        "activities": [
-            "Try a gentle breathing exercise.",
-            "Name five things you can see around you.",
-            "Write down what is on your mind.",
-            "Take a short break from screens."
-        ],
-        "music": [
-            "Weightless - Marconi Union",
-            "Sunset Lover - Petit Biscuit",
-            "River Flows in You - Yiruma",
-            "Bloom - The Paper Kites"
-        ]
-    },
-
-    "Neutral": {
-        "message": "Not every day needs to be extraordinary. It is okay to simply exist and take things at your own pace.",
-        "activities": [
-            "Read a few pages of a book.",
-            "Explore a new interest.",
-            "Organise your workspace.",
-            "Spend time outdoors."
-        ],
-        "music": [
-            "Sunflower - Post Malone",
-            "Riptide - Vance Joy",
-            "Perfect - Ed Sheeran",
-            "Yellow - Coldplay"
-        ]
-    },
-
-    "Angry": {
-        "message": "Give yourself some space before reacting. Your feelings deserve attention.",
-        "activities": [
-            "Write down what is bothering you.",
-            "Take a quiet break.",
-            "Try some gentle stretching.",
-            "Listen to calming instrumental music."
-        ],
-        "music": [
-            "Experience - Ludovico Einaudi",
-            "Nuvole Bianche - Ludovico Einaudi",
-            "Holocene - Bon Iver",
-            "Saturn - Sleeping At Last"
-        ]
-    },
-
-    "Frustrated": {
-        "message": "You do not need to solve everything at once. Start with one manageable thing.",
-        "activities": [
-            "Break a difficult task into smaller steps.",
-            "Draw or doodle for a few minutes.",
-            "Take a short screen break.",
-            "Write down one thing you can control."
-        ],
-        "music": [
-            "The Nights - Avicii",
-            "A Sky Full of Stars - Coldplay",
-            "Unwritten - Natasha Bedingfield",
-            "Good Life - OneRepublic"
-        ]
-    },
-
-    "Overwhelmed": {
-        "message": "Take things one step at a time. You are allowed to pause and reorganise your thoughts.",
-        "activities": [
-            "Make a list of your current priorities.",
-            "Choose one small task to complete.",
-            "Spend five minutes in a quiet space.",
-            "Put away unnecessary distractions."
-        ],
-        "music": [
-            "Comptine d'un autre été - Yann Tiersen",
-            "River Flows in You - Yiruma",
-            "Bloom - The Paper Kites",
-            "Weightless - Marconi Union"
-        ]
-    },
-
-    "Excited": {
-        "message": "Use this positive energy to explore something you enjoy.",
-        "activities": [
-            "Create a vision board.",
-            "Start a new creative project.",
-            "Write down your upcoming goals.",
-            "Learn something you have always wanted to try."
-        ],
-        "music": [
-            "On Top of the World - Imagine Dragons",
-            "Firework - Katy Perry",
-            "Best Day of My Life - American Authors",
-            "The Nights - Avicii"
-        ]
-    },
-
-    "Calm": {
-        "message": "Enjoy this peaceful moment. Give yourself time to recharge.",
-        "activities": [
-            "Read a book.",
-            "Try a short meditation.",
-            "Write a journal entry.",
-            "Enjoy some quiet time."
-        ],
-        "music": [
-            "Clair de Lune - Debussy",
-            "River Flows in You - Yiruma",
-            "Bloom - The Paper Kites",
-            "Nuvole Bianche - Ludovico Einaudi"
-        ]
-    },
-
-    "Bored": {
-        "message": "A little change of routine might help you discover something interesting.",
-        "activities": [
-            "Solve a puzzle.",
-            "Try a new recipe with an adult.",
-            "Learn a new skill.",
-            "Make a playlist.",
-            "Try a creative writing exercise."
-        ],
-        "music": [
-            "Adventure of a Lifetime - Coldplay",
-            "Levitating - Dua Lipa",
-            "Good Time - Owl City and Carly Rae Jepsen",
-            "Golden - Harry Styles"
-        ]
-    }
-}
-
-
-# ---------------- HEADER ----------------
-
-st.markdown(
-    "<h1 style='text-align:center;'>MOODI 🌙</h1>",
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    "<p style='text-align:center;'>Your Personal Mood Companion</p>",
-    unsafe_allow_html=True
-)
-
-st.divider()
-
-
-# ---------------- NAVIGATION ----------------
+st.sidebar.title("MOODI 🌙")
+st.sidebar.caption("Your Personal Mood Companion")
 
 pages = [
     "Home",
@@ -300,113 +64,378 @@ pages = [
     "Mood Journal"
 ]
 
-selected_page = st.selectbox(
-    "Navigate through MOODI",
-    pages,
-    index=pages.index(st.session_state.page)
-)
+st.sidebar.markdown("---")
 
-st.session_state.page = selected_page
+for page in pages:
+    if st.sidebar.button(page, use_container_width=True):
 
-st.divider()
+        if st.session_state.page == "Home":
 
-
-# ---------------- HOME SCREEN ----------------
-
-if st.session_state.page == "Home":
-
-    st.markdown(
-        "<h2>Welcome to MOODI</h2>",
-        unsafe_allow_html=True
-    )
-
-    st.write(
-        "A personal space to understand your feelings, "
-        "explore your mood and discover activities "
-        "that support your everyday well-being."
-    )
+    st.title("MOODI 🌙")
+    st.subheader("Your Personal Mood Companion")
 
     st.markdown("""
     <div class="card">
-        <h3>Your feelings matter.</h3>
-        <p>Take a moment for yourself. Check in with your
-        emotions and explore what might help you today.</p>
+    <h2>A little pause, just for you.</h2>
+    <p>Understand your feelings, explore activities and find
+    small ways to care for yourself.</p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.subheader("Explore MOODI")
+    st.subheader("Your daily reminder")
+    st.info("You don't have to have everything figured out today.")
 
-    if st.button("Start Mood Check-in"):
-        navigate("Mood Check-in")
+    if st.button("Check in with your mood"):
+        st.session_state.page = "Mood Check-in"
         st.rerun()
-
-    if st.button("Explore Music"):
-        navigate("Music")
-        st.rerun()
-
-    if st.button("Discover Activities"):
-        navigate("Activities")
-        st.rerun()
-
-    if st.button("Open Mood Journal"):
-        navigate("Mood Journal")
-        st.rerun()
-
-
-# ---------------- MOOD CHECK-IN ----------------
 
 elif st.session_state.page == "Mood Check-in":
 
-    st.header("Mood Check-in")
+    st.title("How are you feeling today?")
+    st.write("Choose the mood that best describes how you feel right now.")
 
-    st.write(
-        "How are you feeling right now? "
-        "Choose the option that best describes your mood."
+    moods = [
+        "Happy", "Sad", "Anxious", "Calm",
+        "Angry", "Frustrated", "Overwhelmed",
+        "Excited", "Bored", "Lonely",
+        "Motivated", "Tired", "Confused",
+        "Grateful", "Stressed"
+    ]
+
+    selected_mood = st.selectbox(
+        "Select your mood",
+        moods
     )
 
-    mood = st.selectbox(
-        "Select your current mood",
-        list(mood_data.keys())
+    feeling = st.text_area(
+        "Would you like to describe how you feel?",
+        placeholder="Write anything on your mind..."
     )
 
-    thoughts = st.text_area(
-        "Would you like to share more?",
-        placeholder="Write a little about how you are feeling..."
-    )
-
-    if st.button("Save My Mood"):
-
-        st.session_state.mood = mood
-        st.session_state.thoughts = thoughts
+    if st.button("Save my mood"):
+        st.session_state.mood = selected_mood
 
         st.session_state.history.append({
-            "date": datetime.now().strftime("%d %b %Y, %I:%M %p"),
-            "mood": mood,
-            "thoughts": thoughts
+            "mood": selected_mood,
+            "date": datetime.now().strftime("%d %b %Y"),
+            "feeling": feeling
         })
 
-        navigate("Mood Insights")
+        st.success("Your mood has been saved.")
+        st.write("You can now explore your personalised suggestions below.")
+        st.session_state.page = page
         st.rerun()
 
-
-# ---------------- MOOD INSIGHTS ----------------
+st.sidebar.markdown("---")
 
 elif st.session_state.page == "Mood Insights":
 
-    st.header("Your Mood Insights")
+    st.title("Your Mood Insights")
+    st.write("A little reflection on how you've been feeling.")
 
-    mood = st.session_state.mood
-    information = mood_data[mood]
+    if st.session_state.history:
+        st.metric("Total mood check-ins", len(st.session_state.history))
 
-    st.markdown("""
-<div style="text-align:center;padding:15px;">
+        latest = st.session_state.history[-1]
+        st.subheader("Your latest mood")
+        st.success(latest["mood"])
+        st.caption("Recorded on " + latest["date"])
+
+        st.subheader("Your mood history")
+
+        for item in reversed(st.session_state.history):
+            st.markdown(
+                f"<div class='card'><b>{item['mood']}</b>"
+                f"<br>{item['date']}</div>",
+                unsafe_allow_html=True
+            )
+    else:
+        st.info("Complete your first mood check-in to see your insights.")
+
+
+elif st.session_state.page == "Music":
+
+    st.title("Your Mood, Your Music")
+    st.write("Explore music suggestions for different moods.")
+
+    playlists = {
+        "Happy": [
+            "Happy – Pharrell Williams",
+            "Count on Me – Bruno Mars",
+            "Walking on Sunshine – Katrina and the Waves"
+        ],
+        "Sad": [
+            "Fix You – Coldplay",
+            "The Night We Met – Lord Huron",
+            "Here Comes the Sun – The Beatles"
+        ],
+        "Anxious": [
+            "Weightless – Marconi Union",
+            "Bloom – The Paper Kites",
+            "Sunset Lover – Petit Biscuit"
+        ],
+        "Calm": [
+            "River Flows in You – Yiruma",
+            "Experience – Ludovico Einaudi",
+            "A Walk – Tycho"
+        ],
+        "Angry": [
+            "Unstoppable – Sia",
+            "Believer – Imagine Dragons",
+            "Dog Days Are Over – Florence + The Machine"
+        ],
+        "Frustrated": [
+            "Good Life – OneRepublic",
+            "Brave – Sara Bareilles",
+            "The Climb – Miley Cyrus"
+        ],
+        "Overwhelmed": [
+            "Holocene – Bon Iver",
+            "Yellow – Coldplay",
+            "Sparks – Coldplay"
+        ],
+        "Excited": [
+            "Levitating – Dua Lipa",
+            "Firework – Katy Perry",
+            "Can't Stop the Feeling! – Justin Timberlake"
+        ],
+        "Bored": [
+            "As It Was – Harry Styles",
+            "Adventure of a Lifetime – Coldplay",
+            "Dance The Night – Dua Lipa"
+        ],
+        "Lonely": [
+            "Count on Me – Bruno Mars",
+            "Vienna – Billy Joel",
+            "You've Got a Friend – Carole King"
+        ],
+        "Motivated": [
+            "Hall of Fame – The Script",
+            "The Nights – Avicii",
+            "On Top of the World – Imagine Dragons"
+        ],
+        "Tired": [
+            "Sunset Lover – Petit Biscuit",
+            "Yellow – Coldplay",
+            "Banana Pancakes – Jack Johnson"
+        ],
+        "Confused": [
+            "Vienna – Billy Joel",
+            "Rivers and Roads – The Head and the Heart",
+            "Holocene – Bon Iver"
+        ],
+        "Grateful": [
+            "Beautiful Day – U2",
+            "What a Wonderful World – Louis Armstrong",
+            "Three Little Birds – Bob Marley"
+        ],
+        "Stressed": [
+            "Weightless – Marconi Union",
+            "Bloom – The Paper Kites",
+            "Clair de Lune – Debussy"
+        ]
+    }
+
+    mood_choice = st.selectbox(
+        "Choose a mood",
+        list(playlists.keys())
+    )
+
+    st.subheader("Your curated playlist")
+
+    for song in playlists[mood_choice]:
+        st.markdown(
+            f"<div class='card'>{song}</div>",
+            unsafe_allow_html=True
+        )
+
+    st.caption("Search these tracks on your preferred music platform.")
+
+
+st.sidebar.caption("A little space for your feelings.")
+
+elif st.session_state.page == "Activities":
+
+    st.title("Your Personal Activity Corner")
+    st.write("Small activities to help you pause, reset and recharge.")
+
+    activities = {
+        "Happy": [
+            "Create a happy moments playlist.",
+            "Write down three things you're grateful for.",
+            "Try a creative hobby.",
+            "Share something positive with a friend.",
+            "Take photographs of things you love."
+        ],
+        "Sad": [
+            "Write your feelings in a journal.",
+            "Listen to comforting music.",
+            "Read a few pages of your favourite book.",
+            "Spend time with someone you trust.",
+            "Watch a comforting film."
+        ],
+        "Anxious": [
+            "Try a gentle breathing exercise.",
+            "Write down what's worrying you.",
+            "Take a quiet five-minute break.",
+            "Organise your study space.",
+            "Listen to calming instrumental music."
+        ],
+        "Calm": [
+            "Read something interesting.",
+            "Try mindful journaling.",
+            "Spend some time outdoors.",
+            "Make a cup of your favourite drink.",
+            "Create a peaceful playlist."
+        ],
+        "Angry": [
+            "Take a break before responding to anything.",
+            "Write down what upset you.",
+            "Listen to music.",
+            "Try a creative activity.",
+            "Talk to someone you trust."
+        ],
+        "Frustrated": [
+            "Take a short break from your task.",
+            "Divide a difficult task into smaller steps.",
+            "Try drawing or doodling.",
+            "Write down what you can control.",
+            "Return to your task with a fresh perspective."
+        ],
+        "Overwhelmed": [
+            "Make a simple priority list.",
+            "Choose just one task to begin.",
+            "Clear your study desk.",
+            "Take a screen break.",
+            "Spend five minutes in a quiet space."
+        ],
+        "Excited": [
+            "Start a new creative project.",
+            "Make a list of things you're looking forward to.",
+            "Learn something new.",
+            "Create a fun playlist.",
+            "Share your excitement with a friend."
+        ],
+        "Bored": [
+            "Try a new creative hobby.",
+            "Solve a puzzle.",
+            "Explore a new topic.",
+            "Make a mood board.",
+            "Rearrange your study space."
+        ],
+        "Lonely": [
+            "Message someone you trust.",
+            "Write a letter to yourself.",
+            "Spend time with family.",
+            "Try a hobby you enjoy.",
+            "Read something comforting."
+        ],
+        "Motivated": [
+            "Set three achievable goals.",
+            "Create a study timetable.",
+            "Start a new learning project.",
+            "Organise your notes.",
+            "Celebrate a small accomplishment."
+        ],
+        "Tired": [
+            "Take a break from screens.",
+            "Listen to relaxing music.",
+            "Read something light.",
+            "Have some water.",
+            "Give yourself time to rest."
+        ],
+        "Confused": [
+            "Write down your thoughts.",
+            "Break a problem into smaller parts.",
+            "Talk through your thoughts with someone.",
+            "Make a simple pros and cons list.",
+            "Take a pause before making a decision."
+        ],
+        "Grateful": [
+            "Write a gratitude list.",
+            "Thank someone who helped you.",
+            "Capture a favourite moment.",
+            "Make a gratitude journal page.",
+            "Reflect on something positive today."
+        ],
+        "Stressed": [
+            "Make a realistic task list.",
+            "Try a short breathing exercise.",
+            "Take a quiet break.",
+            "Listen to calming music.",
+            "Talk to someone you trust."
+        ]
+    }
+
+    activity_mood = st.selectbox(
+        "How are you feeling?",
+        list(activities.keys())
+    )
+
+    st.subheader("Suggested activities")
+
+    for number, activity in enumerate(
+        activities[activity_mood], start=1
+    ):
+        st.markdown(
+            f"<div class='card'>{number}. {activity}</div>",
+            unsafe_allow_html=True
+        )
+
+
+elif st.session_state.page == "Mood Journal":
+
+    st.title("Your Personal Mood Journal")
+    st.write("A private space to put your thoughts into words.")
+
+    journal_text = st.text_area(
+        "What's on your mind today?",
+        height=180,
+        placeholder="Start writing here..."
+    )
+
+    if st.button("Save journal entry"):
+        if journal_text.strip():
+            st.session_state.journal.append({
+                "date": datetime.now().strftime("%d %b %Y, %I:%M %p"),
+                "text": journal_text
+            })
+            st.success("Your journal entry has been saved.")
+        else:
+            st.warning("Please write something before saving.")
+
+    st.markdown("---")
+    st.subheader("Previous entries")
+
+    if st.session_state.journal:
+        for entry in reversed(st.session_state.journal):
+            with st.expander(entry["date"]):
+                st.write(entry["text"])
+    else:
+        st.info("Your journal entries will appear here.")
+
+st.markdown("---")
+
+st.markdown("""
+<div style="text-align:center; padding:20px;">
     <h3>MOODI</h3>
-    <p style="color:#986777;">
-    Your feelings matter. Take a moment for yourself.
+    <p>Your feelings matter. Take a moment for yourself.</p>
+    <p style="font-size:12px;">
+        A student wellness demonstration project.
+        Not a diagnostic tool.
     </p>
-    <p style="font-size:12px;color:#986777;">
-    MOODI is a student demonstration prototype,
-    not a diagnostic tool.
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("---")
+
+st.markdown("""
+<div style="text-align:center; padding:20px;">
+    <h3>MOODI</h3>
+    <p>Your feelings matter. Take a moment for yourself.</p>
+    <p style="font-size:12px;">
+        A student wellness demonstration project.
+        Not a diagnostic tool.
     </p>
 </div>
 """, unsafe_allow_html=True)
