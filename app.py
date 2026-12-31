@@ -16,7 +16,7 @@ st.set_page_config(
 st.markdown("""
 <style>
 .stApp {
-    background-color: #fff5f7;
+    background-color: #fff7f9;
     color: #30232a;
 }
 
@@ -25,31 +25,32 @@ h1, h2, h3, h4, p, label {
 }
 
 [data-testid="stSidebar"] {
-    background-color: #f5dfe7;
+    background-color: #fceaf0;
 }
 
 [data-testid="stSidebar"] p {
-    color: #513743 !important;
+    color: #493640 !important;
 }
 
 .stButton button {
-    background-color: #e9a9bd;
+    background-color: #f4c9d8;
     color: #30232a;
-    border: none;
-    border-radius: 12px;
+    border: 1px solid #efd5df;
+    border-radius: 14px;
     padding: 9px 20px;
 }
 
 .stButton button:hover {
-    background-color: #d98da8;
-    color: white;
+    background-color: #f8dce6;
+    color: #30232a;
+    border-color: #e8b8ca;
 }
 
 .card {
-    background-color: white;
+    background-color: #fffdfd;
     padding: 20px;
     border-radius: 16px;
-    border: 1px solid #f0dce4;
+    border: 1px solid #f4dce5;
     margin-bottom: 12px;
 }
 
@@ -59,7 +60,43 @@ h1, h2, h3, h4, p, label {
 }
 
 hr {
-    border-color: #efd6df;
+    border-color: #f3dce5;
+}
+
+[data-testid="stAlert"] {
+    background-color: #fff0f4;
+    border: 1px solid #f2d6e0;
+    color: #30232a;
+}
+
+[data-testid="stMetric"] {
+    background-color: #fffdfd;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid #f4dce5;
+}
+
+[data-baseweb="select"] > div {
+    background-color: #fffdfd;
+    border-color: #efd5df;
+    color: #30232a;
+}
+
+textarea {
+    background-color: #fffdfd !important;
+    color: #30232a !important;
+}
+
+input {
+    color: #30232a !important;
+}
+
+[data-testid="stProgressBar"] > div {
+    background-color: #f6dce6;
+}
+
+[data-testid="stProgressBar"] > div > div {
+    background-color: #e9b8ca;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -340,9 +377,6 @@ if "journal" not in st.session_state:
 
 if "current_mood" not in st.session_state:
     st.session_state.current_mood = ""
-
-if "last_saved_date" not in st.session_state:
-    st.session_state.last_saved_date = ""
 
 
 # ---------------- NAVIGATION ----------------
