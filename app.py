@@ -13,94 +13,136 @@ st.set_page_config(
 
 # ---------------- DESIGN ----------------
 
+
 st.markdown("""
 <style>
+
+/* Main background */
 .stApp {
-    background-color: #fff7f9;
-    color: #30232a;
+    background-color: #FFF7FA;
+    color: #493943;
 }
 
+/* Headings and text */
 h1, h2, h3, h4, p, label {
-    color: #30232a !important;
+    color: #493943 !important;
 }
 
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #fceaf0;
+    background-color: #FCEBF1;
 }
 
+/* Sidebar text */
 [data-testid="stSidebar"] p {
-    color: #493640 !important;
+    color: #66515C !important;
 }
 
+/* Buttons */
 .stButton button {
-    background-color: #f4c9d8;
-    color: #30232a;
-    border: 1px solid #efd5df;
+    background-color: #F7DCE7 !important;
+    color: #66515C !important;
+    border: 1px solid #F0CEDB !important;
     border-radius: 14px;
-    padding: 9px 20px;
 }
 
 .stButton button:hover {
-    background-color: #f8dce6;
-    color: #30232a;
-    border-color: #e8b8ca;
+    background-color: #FBEAF0 !important;
+    color: #66515C !important;
+    border-color: #EBC6D5 !important;
 }
 
+/* Cards */
 .card {
-    background-color: #fffdfd;
+    background-color: #FFFCFD !important;
+    color: #66515C !important;
+    border: 1px solid #F5E1E9 !important;
     padding: 20px;
     border-radius: 16px;
-    border: 1px solid #f4dce5;
     margin-bottom: 12px;
 }
 
-.small-text {
-    color: #806575;
-    font-size: 14px;
-}
-
+/* Dividers */
 hr {
-    border-color: #f3dce5;
+    border-color: #F5DFE8 !important;
 }
 
+/* Success, information and warning boxes */
 [data-testid="stAlert"] {
-    background-color: #fff0f4;
-    border: 1px solid #f2d6e0;
-    color: #30232a;
+    background-color: #FFF0F5 !important;
+    border: 1px solid #F5DCE6 !important;
+    color: #66515C !important;
 }
 
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
+    color: #66515C !important;
+}
+
+/* Metrics */
 [data-testid="stMetric"] {
-    background-color: #fffdfd;
-    padding: 15px;
+    background-color: #FFFDFE !important;
+    border: 1px solid #F4DFE8 !important;
     border-radius: 14px;
-    border: 1px solid #f4dce5;
+    padding: 15px;
 }
 
+[data-testid="stMetric"] label,
+[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    color: #66515C !important;
+}
+
+/* Dropdowns */
 [data-baseweb="select"] > div {
-    background-color: #fffdfd;
-    border-color: #efd5df;
-    color: #30232a;
+    background-color: #FFFCFD !important;
+    border-color: #F0D8E2 !important;
+    color: #66515C !important;
 }
 
-textarea {
-    background-color: #fffdfd !important;
-    color: #30232a !important;
+/* Text boxes */
+textarea, input {
+    background-color: #FFFCFD !important;
+    color: #66515C !important;
+    border-color: #F0D8E2 !important;
 }
 
-input {
-    color: #30232a !important;
-}
-
+/* Progress bars */
 [data-testid="stProgressBar"] > div {
-    background-color: #f6dce6;
+    background-color: #F9E8EF !important;
 }
 
 [data-testid="stProgressBar"] > div > div {
-    background-color: #e9b8ca;
+    background-color: #EBC6D6 !important;
 }
+
+/* Radio buttons and selection indicators */
+[data-baseweb="radio"] div {
+    border-color: #E8C5D4 !important;
+}
+
+[data-baseweb="radio"] input:checked + div {
+    background-color: #EBC6D6 !important;
+}
+
+/* Expandable sections */
+[data-testid="stExpander"] {
+    background-color: #FFFCFD !important;
+    border: 1px solid #F3DFE7 !important;
+    border-radius: 14px;
+}
+
+/* Links */
+a {
+    color: #B9879E !important;
+}
+
+/* Footer */
+.small-text {
+    color: #B99BA9 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
-
 
 # ---------------- MOOD DATA ----------------
 
