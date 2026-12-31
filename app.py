@@ -398,6 +398,15 @@ elif st.session_state.page == "Mood Insights":
     mood = st.session_state.mood
     information = mood_data[mood]
 
-    st.markdown(
-        f"""
-       
+    st.markdown("""
+<div style="text-align:center;padding:15px;">
+    <h3>MOODI</h3>
+    <p style="color:#986777;">
+    Your feelings matter. Take a moment for yourself.
+    </p>
+    <p style="font-size:12px;color:#986777;">
+    MOODI is a student demonstration prototype,
+    not a diagnostic tool.
+    </p>
+</div>
+""", unsafe_allow_html=True)
